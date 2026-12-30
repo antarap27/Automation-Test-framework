@@ -8,6 +8,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -60,9 +61,9 @@ public class BaseClass {
 		staticWait(2);
 		logger.info("WebDriver initialized and Browser Maximized");
 		logger.trace("Trace message");
-		logger.error("Error message");
+//		logger.error("Error message");
 		logger.debug("Error message");
-		logger.fatal("Fatal message");
+//		logger.fatal("Fatal message");
 		logger.warn("Warn message");
 
 		/*
@@ -87,7 +88,7 @@ public class BaseClass {
 			ChromeOptions options = new ChromeOptions();
 			options.addArguments("--headless"); //Run Chrome in headless mode
 			options.addArguments("--disable-gpu"); //Disable GPU for headless mode
-//			options.addArguments("--window-size=1920, 1080"); //Set window size
+			options.addArguments("--window-size=1920,1080"); //Set window size
 			options.addArguments("--disable-notifications");
 			options.addArguments("--no-sandbox"); //CI env
 			options.addArguments("--disable-dev-shm-usage");
@@ -118,7 +119,7 @@ public class BaseClass {
 		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(implicitWait));
 
 		// maximize the browser
-		getDriver().manage().window().maximize();
+		getDriver().manage().window().setSize(new Dimension(1920, 1080));
 
 		// Navigate to URL
 		try {

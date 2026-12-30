@@ -41,7 +41,7 @@ public class LoginPageTest extends BaseClass {
 		System.out.println("Running test method 2 on test: " + Thread.currentThread().getId());
 		ExtentManager.logStep("Navigating to login page and entering username & Password");
 		loginPage.login(username, password);
-		String expectedErrorMessage = "Invalid credentials1";
+		String expectedErrorMessage = "Invalid credentials";
 		Assert.assertTrue(loginPage.verifyErrorMessage(expectedErrorMessage), "Test failed invalid error verification");
 		ExtentManager.logStep("Validation successfull");
 		ExtentManager.logStep("Logged out successfully");	

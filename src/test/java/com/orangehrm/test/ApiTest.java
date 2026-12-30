@@ -26,7 +26,7 @@ public class ApiTest {
 
 //		Step3: Validate status code 
 		ExtentManager.logStep("Validating API response status code");
-		boolean isStatusCodeValid = ApiUtility.validateStatusCode(response, 201);
+		boolean isStatusCodeValid = ApiUtility.validateStatusCode(response, 200);
 
 		softAssert.assertTrue(isStatusCodeValid, "Status code is not as expected");
 

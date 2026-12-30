@@ -218,7 +218,7 @@ public class ActionDriver {
 
 //	 utility method to check a string is not null or empty
 	public boolean isNotEmpty(String value) {
-		return value != null && value.isEmpty();
+		return !value.isEmpty();
 	}
 
 //	utility method to truncate long string

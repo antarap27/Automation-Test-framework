@@ -50,7 +50,7 @@ public class DBVerificationTest extends BaseClass {
 		String empMiddleName = employeeDetails.get("middleName");
 		String empLastName = employeeDetails.get("lastName");
 		
-		String empFirstNameAndMiddleName = (empFirstName+ "Test" + empMiddleName).trim().replaceAll("\\s+", " ");
+		String empFirstNameAndMiddleName = (empFirstName+ " " + empMiddleName).trim().replaceAll("\\s+", " ");
 		
 //		verify the first name and middle name 
 		ExtentManager.logStep("Verify employee first name and middle name");
